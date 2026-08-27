@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>海洋與天空 DEMO</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
+      /* touch-action: none —— 沒有它，觸控拖曳會被瀏覽器判成捲動／縮放，
+         pointermove 收到一半就斷在 pointercancel */
+      #view { display: block; width: 100%; height: 100%; touch-action: none; }
+      #hud, #help {
+        position: fixed; z-index: 1; pointer-events: none;
+        font: 13px/1.6 ui-monospace, "Cascadia Mono", Consolas, monospace;
+        color: #eaf2f8; text-shadow: 0 1px 3px rgba(0, 20, 40, .9);
+      }
+      #hud { top: 12px; left: 14px; }
+      #help { bottom: 12px; left: 14px; opacity: .72; }
+      /* 拖曳的時候把說明淡掉，別擋著看海 */
+      body:has(#view:active) #help { opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <div id="hud"></div>
+    <div id="help">
+      拖曳轉頭　WASD 平移　Space / Ctrl 升降　Shift 加速 ×8　Z 慢速 ×0.15<br />
+      P 凍結時間　[ / ] 時間倍率
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
